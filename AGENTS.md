@@ -39,6 +39,13 @@ actually been checked. See `README.md` and `docs/V0_2_DESIGN.md`.
 - `.github/workflows/build.yml` — the only CI: unit tests, debug APK, and a
   signed release APK when keystore secrets are present.
 
+## Agent tool files (opencode, Antigravity)
+
+- `AGENTS.md` is the one source of truth. opencode reads it natively (and loads nested `AGENTS.md` files as it reads into a directory). Antigravity reads the workspace and parent `AGENTS.md`/`GEMINI.md` up to the repo root only; it does not load nested ones, so the standing directive below is also included through `.agents/rules/standing-directives.md`.
+- `opencode.jsonc` lists extra instruction files (`instructions`) and build output for the file watcher to skip (`watcher.ignore`). Permissions, providers and MCP servers are deliberately not committed; set them in your user config.
+- `.antigravityignore` keeps binaries and build output out of agent context. It is a noise filter, not a secrets boundary: secrets stay out of the tree (`.gitignore`, `SECURITY.md`).
+- Edit rules only here. Keep `CLAUDE.md`, `GEMINI.md` and the files above as pointers or config.
+
 ## Standing operating directive
 
 `SOVEREIGN_EXECUTION_PROTOCOL.md` is the owner's default working style for every agent and workflow in this repository: execution first, verification alongside the work, minimal friction, risk-proportionate intervention, deliverables over commentary. Read it in full before starting. It applies unless the owner overrides it for a specific task; the security posture and protected data boundary below are its §4 boundaries made concrete.
