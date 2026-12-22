@@ -15,6 +15,18 @@ class PackageClassifierTest {
             PackageOrigin.FIRST_PARTY,
             PackageClassifier.classify("com.drafts.compose.debug", isSystemApp = false),
         )
+        assertEquals(
+            PackageOrigin.FIRST_PARTY,
+            PackageClassifier.classify("com.sovereignops.timetable", isSystemApp = false),
+        )
+        assertEquals(
+            PackageOrigin.FIRST_PARTY,
+            PackageClassifier.classify("com.sovereignops.sms.debug", isSystemApp = false),
+        )
+        assertEquals(
+            PackageOrigin.FIRST_PARTY,
+            PackageClassifier.classify("org.veneficalux.abyssalsovereign", isSystemApp = false),
+        )
     }
 
     @Test
