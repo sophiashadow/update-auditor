@@ -14,3 +14,10 @@ keystore.properties
 *.pem
 *.p12
 *.pfx
+
+# Local AI tool caches & secret hygiene
+!.env.example
+*.key
+.claude/settings.local.json
+.opencode/
+*.ai-scratch*
